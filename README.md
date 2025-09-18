@@ -1,0 +1,89 @@
+# CardioCoT: Multimodal Prediction of MACE Recurrence Risk with Hierarchical Chain-of-Thought Reasoning
+
+This is the official implementation of our paper:
+
+**CardioCoT: Multimodal Prediction of MACE Recurrence Risk with Hierarchical Chain-of-Thought Reasoning**
+
+---
+
+## Step 0: Download Required Models
+
+Please manually download the following pre-trained models from [HuggingFace](https://huggingface.co) or [ModelScope](https://modelscope.cn):
+
+- LLama3.1: 8B and 70B
+- HuatuoGPT-o1: 7B and 70B
+- InternVL2.5: 8B
+- Qwen2-VL: 7B
+- Text encoder: T3-base-3B
+
+---
+
+## Step 1: Generate Hierarchical Chain-of-Thought (CoT)
+
+Navigate to the `utils/` directory and run the following command:
+
+```bash
+cd utils
+python gen_long_hierarchical_cot.py --componet 'radiological_diagnosis'
+```
+
+You can change the `--componet` argument to specify different reasoning components introduced in our paper:
+
+- `radiological_diagnosis`
+- `complications`
+- `MACE_followup`
+
+---
+
+## Step 2: Supervised Fine-Tuning (SFT) using Hierarchical CoT
+
+We use [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory) for fine-tuning the CardioCoT reasoning model.
+
+The training configuration is provided in `SFT/config.yaml`. Start training with:
+
+```bash
+llamafactory-cli train SFT/config.yaml
+```
+
+---
+
+## Step 3: Multimodal Fusion for MACE Recurrence Risk Prediction
+
+Use the script below to train the fusion model:
+
+```bash
+SEED=46
+LOG_NAME=llama3_8b_${SEED}
+LOGDIR=runs/${LOG_NAME}
+mkdir -p $LOGDIR
+
+python -u main_survival.py > $LOGDIR/log.txt \
+  --dataset yourfile.json \
+  --optim_lr 1e-4 \
+  --optim_name 'adamw' \
+  --lrschedule 'cosine_anneal' \
+  --reg_weight 1e-5 \
+  --batch_size 8 \
+  --max_epochs 20 \
+  --random_seed $SEED \
+  --num_workers 8 \
+  --spatial_dim 2 \
+  --in_channels 10 \
+  --out_channels 4 \
+  --model_type 'conv' \
+  --logdir $LOG_NAME \
+  --model_index -1 \
+  --llm_name T5-3B \
+  --use_text_inputs \
+  --use_lora \
+  --text_inputs_keys 'Imaging_Findings' 'cot_d' 'cot_com' 'cot_d_mace'
+```
+
+Ensure your dataset is in the correct JSON format and includes all the required text keys.
+
+---
+
+
+## Contact
+
+For questions or issues, please open an issue on GitHub or contact us directly.
