@@ -23,9 +23,9 @@ def check_data_cross(training, validation, test):
     
     train_val_intersection = train_ids.intersection(val_ids)
     if train_val_intersection:
-        print("训练集和验证集有重复数据！")
-        print("重复的 ID:", train_val_intersection)
-        print("重复的 item:")
+        print("train and val overlap")
+        print("overlap ID:", train_val_intersection)
+        print("overlap item:")
         for item in training:
             if item["ID"] in train_val_intersection:
                 print(item)
@@ -34,12 +34,11 @@ def check_data_cross(training, validation, test):
                 print(item)
         raise ValueError
     
-    # 检查训练集和测试集是否有交集
     train_test_intersection = train_ids.intersection(test_ids)
     if train_test_intersection:
-        print("训练集和测试集有重复数据！")
-        print("重复的 ID:", train_test_intersection)
-        print("重复的 item:")
+        print("train test overlap！")
+        print("overlap ID:", train_test_intersection)
+        print("overlap item:")
         for item in training:
             if item["ID"] in train_test_intersection:
                 print(item)
@@ -48,12 +47,11 @@ def check_data_cross(training, validation, test):
                 print(item)
         raise ValueError
     
-    # 检查验证集和测试集是否有交集
     val_test_intersection = val_ids.intersection(test_ids)
     if val_test_intersection:
-        print("验证集和测试集有重复数据！")
-        print("重复的 ID:", val_test_intersection)
-        print("重复的 item:")
+        print("val test overlap！")
+        print("overlap ID:", val_test_intersection)
+        print("overlap item:")
         for item in validation:
             if item["ID"] in val_test_intersection:
                 print(item)
@@ -63,7 +61,7 @@ def check_data_cross(training, validation, test):
         raise ValueError
 
     if not train_val_intersection and not train_test_intersection and not val_test_intersection:
-        print("训练集、验证集和测试集之间没有数据交叉。")
+        print("no data overlap")
 
 
 def hirachy_sample(args,data_list):
