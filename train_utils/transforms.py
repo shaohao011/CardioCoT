@@ -54,7 +54,6 @@ def create_collate_fn(pad_keys=[]):
                 padded_data.append(torch.nn.functional.pad(data, (0, pad_width)))
             padded_data = torch.stack(padded_data, dim=0)
             pad_keys_list[pad_key]  = padded_data
-        # 将 'psir_data' 和其他键的值合并成一个字典
         batch_dict = {**pad_keys_list, **other_keys}
         
         return batch_dict

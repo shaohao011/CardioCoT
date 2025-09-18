@@ -14,7 +14,6 @@ from sklearn.metrics import roc_auc_score, roc_curve, auc
 
 import torch
 import torch.nn as nn
-from train_utils.metrics import *
 from torch.autograd import Variable
 from train_utils.data_utils_survival import get_loader
 import torch.nn.functional as F
