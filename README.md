@@ -4,6 +4,10 @@ This is the official implementation of our paper:
 
 **CardioCoT: Multimodal Prediction of MACE Recurrence Risk with Hierarchical Chain-of-Thought Reasoning**
 
+**ICASSP 2026 Oral**: MMSP-L7.1, Multimodal Reasoning and Large Model Applications Oral.
+
+Paper: [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11461484) | [ICASSP 2026 Program](https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=13250&bare=1) | [arXiv](https://arxiv.org/abs/2505.19195)
+
 ---
 
 ## Step 0: Download Required Models
@@ -87,3 +91,17 @@ Ensure your dataset is in the correct JSON format and includes all the required 
 ## Contact
 
 For questions or issues, please open an issue on GitHub or contact us directly.
+
+## Citation
+
+If you find **CardioCoT** useful for your research, please cite our paper:
+
+```bibtex
+@inproceedings{rui2026cardiocot,
+  title={CardioCoT: Multimodal Prediction of MACE Recurrence Risk with Hierarchical Chain-of-Thought Reasoning},
+  author={Rui, Shaohao and Su, Haoyang and Xiang, Jinyi and Wu, Lian-Ming and Wang, Xiaosong},
+  booktitle={ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  year={2026},
+  doi={10.1109/ICASSP55912.2026.11461484}
+}
+```
