@@ -1,12 +1,13 @@
-# CardioCoT: Multimodal Prediction of MACE Recurrence Risk with Hierarchical Chain-of-Thought Reasoning
-
-This is the official implementation of our paper:
-
-**CardioCoT: Multimodal Prediction of MACE Recurrence Risk with Hierarchical Chain-of-Thought Reasoning**
+<h1 align="center">CardioCoT</h1>
+<p align="center">Multimodal Prediction of MACE Recurrence Risk with Hierarchical Chain-of-Thought Reasoning<br>Official implementation</p>
 
 **ICASSP 2026 Oral**: MMSP-L7.1, Multimodal Reasoning and Large Model Applications Oral.
 
 Paper: [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11461484) | [ICASSP 2026 Program](https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=13250&bare=1) | [arXiv](https://arxiv.org/abs/2505.19195)
+
+[Models](#step-0-download-required-models) · [Generate CoT](#step-1-generate-hierarchical-chain-of-thought-cot) · [Fine-tuning](#step-2-supervised-fine-tuning-sft-using-hierarchical-cot) · [Multimodal fusion](#step-3-multimodal-fusion-for-mace-recurrence-risk-prediction) · [Citation](#citation)
+
+**Workflow:** Download the required models → generate hierarchical CoT → fine-tune the reasoning model → train the multimodal fusion model.
 
 ---
 
